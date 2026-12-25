@@ -11,6 +11,7 @@ const forceUnlock = process.env.FORCE_UNLOCK === "1";
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 copyFileSync(join(root, "index.html"), join(out, "index.html"));
+copyFileSync(join(root, "gift-box.png"), join(out, "gift-box.png"));
 copyFileSync(join(root, ".nojekyll"), join(out, ".nojekyll"));
 
 const unlocked = forceUnlock || Date.now() >= unlockAt;
